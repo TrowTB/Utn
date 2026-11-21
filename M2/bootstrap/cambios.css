@@ -1,0 +1,36 @@
+.titulo-fachero {
+    display: block;
+    width: 100%;        /* Extiende el bloque de borde a borde */
+    text-align: center; /* Mueve el texto justo al centro */
+    
+    /* Tus estilos de transparencia */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding: 20px 40px;
+    border-radius: 15px;
+    display: inline-block;
+
+    /* --- Transparencia y cristal (Glassmorphism) --- */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    /* --- Brillo Neón --- */
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.7), 0 0 20px rgba(0, 210, 255, 0.5);
+}
+body {
+    display: flex;
+    flex-direction: column; /* Alinea todo de arriba a abajo */
+    align-items: center;    /* Centra horizontalmente todo el contenido */
+    width: 100%;
+    margin: 0;
+}
+
