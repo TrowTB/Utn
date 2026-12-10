@@ -1,0 +1,36 @@
+
+<div class="container mt-5 pt-5">
+    <h1>Agregar novedad</h1>
+
+    <form action="/admin/novedades/agregar" method="post">
+
+    <form {{#if error}}
+    <div class="alert alert-danger">
+        {{error}}
+    </div>
+{{/if}} action="/admin/novedades/agregar" method="post">
+
+</div>
+
+
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" class="form-control" id="titulo" name="titulo">
+        </div>
+
+        <div class="mb-3">
+            <label for="subtitulo" class="form-label">Subtítulo</label>
+            <textarea class="form-control" id="subtitulo" name="subtitulo"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="cuerpo" class="form-label">Cuerpo</label>
+            <textarea class="form-control" id="cuerpo" name="cuerpo" rows="5"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar novedad</button>
+
+        <a href="/admin/novedades" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+</div>

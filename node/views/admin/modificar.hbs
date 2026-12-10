@@ -1,0 +1,33 @@
+<div class="container mt-5 pt-5">
+    <h1>Modificar novedad</h1>
+
+    <form action="/admin/novedades/modificar" method="post">
+
+    {{#if error}}
+    <div class="alert alert-danger">
+        {{error}}
+    </div>
+{{/if}}
+
+        <input type="hidden" name="id" value="{{novedad.id}}">
+
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" class="form-control" id="titulo" name="titulo" value="{{novedad.titulo}}">
+        </div>
+
+        <div class="mb-3">
+            <label for="subtitulo" class="form-label">Subtítulo</label>
+            <textarea class="form-control" id="subtitulo" name="subtitulo">{{novedad.subtitulo}}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="cuerpo" class="form-label">Cuerpo</label>
+            <textarea class="form-control" id="cuerpo" name="cuerpo" rows="5">{{novedad.cuerpo}}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a href="/admin/novedades" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+</div>

@@ -5,6 +5,35 @@
     <h3>Bienvenido, {{nombre}}</h3>
 
     <p>Desde acá podrás administrar las novedades de la cervecería.</p>
+    
+    <a href="/admin/novedades/agregar" class="btn btn-success mb-3">
+    Agregar novedad
+</a>
+
+    <hr>
+
+    <h2>Novedades publicadas</h2>
+
+    {{#each novedades}}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4>{{titulo}}</h4>
+                <h6 class="text-muted">{{subtitulo}}</h6>
+                <p>{{cuerpo}}</p>
+                <a href="/admin/novedades/modificar/{{id}}" class="btn btn-warning">
+    Modificar
+</a>
+<a href="/admin/novedades/eliminar/{{id}}" class="btn btn-danger"
+   onclick="return confirm('¿Estás seguro de que querés eliminar esta novedad?')">
+    Eliminar
+</a>
+            </div>
+        </div>
+    {{else}}
+        <p>No hay novedades cargadas.</p>
+    {{/each}}
+
+    <hr>
 
     <a href="/admin/logout" class="btn btn-danger">
         Cerrar sesión
