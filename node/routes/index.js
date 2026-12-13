@@ -2,9 +2,33 @@ var express = require('express');
 var router = express.Router();
 const db = require('../bd');
 
+const novedadesModel = require('../models/novedadesModel');
+const cloudinary = require('cloudinary').v2;
+
 /* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+router.get('/', async function(req, res, next) {
+  try {
+    let novedades = await novedadesModel.getNovedades();
+
+    novedades = novedades.map(novedad => {
+      if (novedad.img_id) {
+        return {
+          ...novedad,
+          imagen: cloudinary.url(novedad.img_id)
+        };
+      }
+
+      return novedad;
+    });
+
+    res.render('index', {
+      title: 'BEER X',
+      novedades: novedades
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 router.get('/perifericos', function(req, res){
   res.send("Perifericos");

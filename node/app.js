@@ -10,6 +10,7 @@ var usersRouter = require('./routes/users');
 var contactoRouter = require('./routes/contacto');
 var adminRouter = require('./routes/admin');
 const session = require('express-session');
+var fileUpload = require('express-fileupload');
 
 var app = express();
 
@@ -20,6 +21,10 @@ app.set('view engine', 'hbs');
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(fileUpload({
+    useTempFiles: true,
+    tempFileDir: './tmp/'
+}));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({

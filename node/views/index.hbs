@@ -43,13 +43,26 @@
 <div id="novedades" class="row my-5 align-items-start scroll_section">
   <div class="col-md-5 offset-md-2 py-3">
     <h2>Novedades</h2>
-    <ul class="lista-novedades">
-      <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img src="/images/lager.jpg" alt="Lager"> Lager</a></li>
-      <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img src="/images/ipa.jpg" alt="IPA"> IPA</a></li>
-      <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img src="/images/stout.jpg" alt="Stout"> Stout</a></li>
-      <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img src="/images/pale%20ale.jpg" alt="Pale Ale"> Pale Ale</a></li>
-      <li><a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img src="/images/trigo.jpg" alt="Cerveza de Trigo"> Cerveza de Trigo</a></li>
-    </ul>
+
+    <div class="row g-3">
+      {{#each novedades}}
+        <div class="col-md-6">
+          <div class="card h-100">
+            {{#if imagen}}
+    <img src="{{imagen}}" class="card-img-top" alt="{{titulo}}">
+{{else}}
+    <img src="/images/sin-imagen.PNG" class="card-img-top" alt="{{titulo}}">
+{{/if}}
+
+            <div class="card-body">
+              <h5 class="card-title">{{titulo}}</h5>
+              <h6 class="card-subtitle mb-2 text-muted">{{subtitulo}}</h6>
+              <p class="card-text">{{cuerpo}}</p>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
   </div>
 
   <div class="col-md-3 py-3">

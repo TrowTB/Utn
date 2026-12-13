@@ -5,6 +5,10 @@ var router = express.Router();
 const usuariosModel = require('../models/usuariosModel');
 const novedadesModel = require('../models/novedadesModel');
 const secured = require('../middlewares/secured');
+const cloudinary = require('cloudinary').v2;
+const util = require('util');
+
+const uploader = util.promisify(cloudinary.uploader.upload);
 
 // Mostrar formulario de login
 router.get('/login', function(req, res, next) {
@@ -37,7 +41,24 @@ router.post('/login', async function(req, res, next) {
 // Panel privado
 router.get('/novedades', secured, async function(req, res, next) {
     try {
-        const novedades = await novedadesModel.getNovedades();
+        let novedades = await novedadesModel.getNovedades();
+
+        novedades = novedades.map(novedad => {
+            if (novedad.img_id) {
+                const imagen = cloudinary.image(novedad.img_id, {
+                    width: 100,
+                    height: 100,
+                    crop: 'fill'
+                });
+
+                return {
+                    ...novedad,
+                    imagen
+                };
+            }
+
+            return novedad;
+        });
 
         res.render('admin/novedades', {
             nombre: req.session.nombre,
@@ -62,7 +83,18 @@ router.post('/novedades/agregar', secured, async function(req, res, next) {
             });
         }
 
-        await novedadesModel.insertNovedad(req.body);
+        let img_id = '';
+
+        if (req.files && Object.keys(req.files).length > 0) {
+            const imagen = req.files.imagen;
+            const resultado = await uploader(imagen.tempFilePath);
+            img_id = resultado.public_id;
+        }
+
+        await novedadesModel.insertNovedad({
+            ...req.body,
+            img_id
+        });
 
         res.redirect('/admin/novedades');
 
@@ -88,21 +120,43 @@ router.get('/novedades/modificar/:id', secured, async function(req, res, next) {
 
 router.post('/novedades/modificar', secured, async function(req, res, next) {
     try {
-        const { titulo, subtitulo, cuerpo, id } = req.body;
+    const { titulo, subtitulo, cuerpo, id } = req.body;
 
-        if (!titulo || !subtitulo || !cuerpo) {
-            const novedad = await novedadesModel.getNovedadById(id);
+    if (!titulo || !subtitulo || !cuerpo) {
+        const novedad = await novedadesModel.getNovedadById(id);
 
-            return res.render('admin/modificar', {
-                novedad,
-                error: 'Todos los campos son obligatorios'
-            });
-        }
+        return res.render('admin/modificar', {
+            novedad,
+            error: 'Todos los campos son obligatorios'
+        });
+    }
+
+    const novedadActual = await novedadesModel.getNovedadById(id);
+    let img_id = novedadActual.img_id;
+    const img_id_anterior = img_id;
+
+if (req.body.eliminar_imagen === '1') {
+    img_id = '';
+}
+
+if (req.files && req.files.imagen) {
+    const imagen = req.files.imagen;
+    const resultado = await uploader(imagen.tempFilePath);
+
+    img_id = resultado.public_id;
+}
+
+        
+
+        if (img_id_anterior && img_id_anterior !== img_id) {
+    await cloudinary.uploader.destroy(img_id_anterior);
+}
+        
 
         await novedadesModel.modificarNovedad(
-            { titulo, subtitulo, cuerpo },
-            id
-        );
+    { titulo, subtitulo, cuerpo, img_id },
+    id
+);
 
         res.redirect('/admin/novedades');
 
@@ -113,7 +167,13 @@ router.post('/novedades/modificar', secured, async function(req, res, next) {
 
 router.get('/novedades/eliminar/:id', secured, async function(req, res, next) {
     try {
-        await novedadesModel.eliminarNovedad(req.params.id);
+        const novedad = await novedadesModel.getNovedadById(req.params.id);
+
+await novedadesModel.eliminarNovedad(req.params.id);
+
+if (novedad.img_id) {
+    await cloudinary.uploader.destroy(novedad.img_id);
+}
 
         res.redirect('/admin/novedades');
 
