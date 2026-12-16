@@ -1,10 +1,14 @@
 <form action="/contacto" method="post" class="formulario">
 <p>
     <label for="nombre">Nombre</label>
-    <input type="text" name="nombre">
+    <input type="text" name="nombre" required>
+</p>
+<p>
+    <label for="email">Correo electrónico</label>
+    <input type="email" name="email" id="email" required>
 </p>
 <p><label for="telefono">Telefono</label>
-<input type="text" name="tel" >
+<input type="text" name="tel" required >
 </p>
 <p>
     <label for="mensaje">Mensaje</label>

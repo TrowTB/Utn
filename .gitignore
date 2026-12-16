@@ -8,3 +8,7 @@ node_modules/
 
 # Archivos del sistema
 .DS_Store
+
+# Archivos temporales
+tmp/
+**/tmp/

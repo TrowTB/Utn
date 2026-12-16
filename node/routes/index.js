@@ -23,7 +23,8 @@ router.get('/', async function(req, res, next) {
 
     res.render('index', {
       title: 'BEER X',
-      novedades: novedades
+      novedades: novedades,
+      enviado: req.query.enviado === '1'
     });
 
   } catch (error) {

@@ -28,10 +28,8 @@ router.post('/', async (req, res, next) => {
     });
 
     try {
-        var info = await transport.sendMail(obj);
-        res.render('contacto', {
-            message: 'Mensaje enviado correctamente'
-        });
+       var info = await transport.sendMail(obj);
+       res.redirect('/?enviado=1#contactanos');
     } catch (error) {
         console.log("Error al enviar el correo:", error);
         res.render('contacto', {
