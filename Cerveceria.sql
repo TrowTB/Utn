@@ -38,7 +38,7 @@ CREATE TABLE `novedades` (
 
 LOCK TABLES `novedades` WRITE;
 /*!40000 ALTER TABLE `novedades` DISABLE KEYS */;
-INSERT INTO `novedades` VALUES (1,'Nueva cerveza artesanal','Conocé nuestra nueva variedad.','Presentamos una nueva cerveza artesanal elaborada con ingredientes seleccionados.',NULL),(2,'Promoción de la semana','Disfrutá de nuestras promociones.','Durante esta semana tenemos descuentos especiales en productos seleccionados.','lr1z43ptco2mrzpejfvo'),(4,'dasdsadf','dsa','saddasd',''),(6,'ddddddddddddddddddddd','dsssssssssssssssssssssa','aaaaaaaaaaaaaaaaaaaaaaaa','');
+INSERT INTO `novedades` VALUES (1,'En amistad todo es mejor','Por eso tenemos una promocion para vos, viniendo con 2 amigos tenes un 30% de descuento para todos.','Solo aplica lunes, martes y miercoles','eppr00l5d0b8h3pbvcd8'),(2,'Promoción de la semana','Disfrutá de nuestras promociones.','Durante esta semana tenemos descuentos especiales en productos seleccionados.','mutsyx509w2sjew4yze9'),(4,'Promocion imperdible','Si acompañas tus cervezas con una bandeja de papas, te quedan a tan solo 5000$.','Esta promo esta vigente hasta que desaparezca de la web.','s5chpa6bb8rg76xyblnb');
 /*!40000 ALTER TABLE `novedades` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -76,4 +76,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-16 18:30:38
+-- Dump completed on 2026-12-18 11:59:47
