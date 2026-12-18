@@ -8,6 +8,7 @@ router.get('/', function(req, res, next) {
 
 router.post('/', async (req, res, next) => {
     var nombre = req.body.nombre;
+    var apellido = req.body.apellido;
     var email = req.body.email;
     var tel = req.body.tel;
     var mensaje = req.body.mensaje;
@@ -15,7 +16,7 @@ router.post('/', async (req, res, next) => {
     var obj = {
         to: 'branlolero@gmail.com',
         subject: 'CONTACTO WEB',
-        html: nombre + " se contactó a través de la web y quiere más información a este correo : " + email + ". <br> Además, hizo este comentario : " + mensaje + ". <br> Su tel es: " + tel
+        html: nombre + " " + apellido + " se contactó a través de la web y quiere más información a este correo: " + email + ". <br> Además, hizo este comentario: " + mensaje + ". <br> Su teléfono es: " + tel
     };
 
     var transport = nodemailer.createTransport({

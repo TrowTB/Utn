@@ -1,7 +1,7 @@
 ```
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">BEER X</a>
+    <a class="navbar-brand" href="#home">BEER X</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -202,7 +202,7 @@
 
     <div class="col-md-6">
       <label for="apellido" class="form-label">Apellido</label>
-      <input type="text" class="form-control" id="apellido">
+      <input type="text" class="form-control" id="apellido" name="apellido">
     </div>
 
     <div class="col-12">
@@ -231,21 +231,23 @@
 {{/if}}
 </div>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title" id="exampleModalLabel">Cervezas</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
+<script>
+  const url = new URL(window.location.href);
 
-      <div class="modal-body">
-        <h3>Lager</h3>
-        <p>Nuestra Lager es una cerveza dorada, refrescante y con un suave amargor ideal para acompañar tus comidas.</p>
-      </div>
-    </div>
-  </div>
-</div>
+  if (url.searchParams.has('enviado')) {
+    url.searchParams.delete('enviado');
+    window.history.replaceState({}, '', url.pathname + url.hash);
+
+    setTimeout(() => {
+      const mensaje = document.querySelector('.alert-success');
+      if (mensaje) {
+        mensaje.remove();
+      }
+    }, 5000);
+  }
+</script>
+
+      
 
 <div class="container-fluid">
   <footer>
