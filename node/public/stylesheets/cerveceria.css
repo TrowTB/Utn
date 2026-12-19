@@ -82,3 +82,15 @@ html {
 .scroll_section {
     scroll-margin-top: 60px;
 }
+.novedad-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.testimonios {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

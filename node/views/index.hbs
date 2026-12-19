@@ -40,18 +40,18 @@
   </div>
 </div>
 
-<div id="novedades" class="row my-5 align-items-start scroll_section">
-  <div class="col-md-5 offset-md-2 py-3">
+<div id="novedades" class="row my-5 align-items-stretch scroll_section">
+  <div class="col-md-7 offset-md-2 py-3">
     <h2>Novedades</h2>
 
     <div class="row g-3">
       {{#each novedades}}
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="card h-100">
             {{#if imagen}}
-    <img src="{{imagen}}" class="card-img-top" alt="{{titulo}}">
+    <img src="{{imagen}}" class="card-img-top novedad-img" alt="{{titulo}}">
 {{else}}
-    <img src="/images/sin-imagen.PNG" class="card-img-top" alt="{{titulo}}">
+    <img src="/images/sin-imagen.PNG" class="card-img-top novedad-img" alt="{{titulo}}">
 {{/if}}
 
             <div class="card-body">
@@ -130,7 +130,9 @@
     <p>Nacimos en un pequeño garaje con un barril, mucha paciencia y la pasión intacta por crear algo auténtico. Hoy seguimos elaborando cada receta respetando el tiempo de maduración y la calidad de los ingredientes, manteniendo viva la esencia artesanal que dio origen a nuestra primera cerveza.</p>
   </div>
 </div>
-
+<div class="container-fluid mt-4">
+  <h2 class="text-center">Nosotros</h2>
+</div>
 <div id="nosotros" class="row row-cols-1 row-cols-md-4 g-4 py-4 scroll_section">
   <div class="col">
     <div class="card h-100">
